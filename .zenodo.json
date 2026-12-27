@@ -1,0 +1,35 @@
+{
+  "title": "Meagreness and Local Nullity of the Scalar Maass Cuspidal Locus in Marked Hyperbolic Teichmüller Space",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>For marked, connected, complete finite-area hyperbolic surfaces of genus g with h cusps, the locus carrying a scalar Maass cusp form is meagre and locally Lebesgue null whenever h ≥ 1, 2g − 2 + h &gt; 0, 3g − 3 + h &gt; 0 and (g, h) ≠ (1, 1). The character is trivial and the surfaces have no cone points.</p><p>Pinching a handle or separating three cusps reduces the Phillips–Sarnak problem to the four- and five-punctured spheres. A common-root condition follows an entire spectral cluster through crossings. A twist harmonic separates the two directions of transmission through a shrinking collar. Continuation to a family of doubled triangles detects a nonzero Fourier coefficient and excludes persistence on both spheres without a simplicity hypothesis or a nonvanishing assumption on Rankin–Selberg L-values.</p>",
+  "keywords": [
+    "Maass cusp forms",
+    "Phillips–Sarnak conjecture",
+    "Teichmüller space",
+    "hyperbolic surfaces",
+    "embedded eigenvalues",
+    "spectral degeneration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/phillips-sarnak-maass-cusp-locus-teichmuller",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
