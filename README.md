@@ -45,3 +45,7 @@ tectonic --outdir build main.tex
 ```
 
 [CITATION.cff](CITATION.cff) gives the preferred preprint citation. The [Zenodo metadata](.zenodo.json) describe the same work.
+
+## Lean 4 companion archive (partial formalization)
+
+Version `1.0.1` adds the Stage-1 Lean 4 companion archive `phillips-sarnak-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (17 audited root declarations covering the core algebraic/structural reductions; see `SCOPE.md` inside the archive). The full analytic spectral and Teichmüller-space proof remains outside the Lean kernel.

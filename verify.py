@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite algebra checks for SG52-6. Python 3 with SymPy. No surface data or GPU."""
+"""Finite algebra checks. Python 3 with SymPy. No surface data or GPU."""
 from itertools import product
 from random import Random
 import sympy as s
