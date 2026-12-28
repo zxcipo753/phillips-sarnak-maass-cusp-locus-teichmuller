@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite algebra checks. Python 3 with SymPy. No surface data or GPU."""
+"""Finite algebra checks. Python 3 with SymPy."""
 from itertools import product
 from random import Random
 import sympy as s
@@ -129,7 +129,8 @@ def transmission_tests():
     length = 32-2*H
     for n,lo,hi,goal in [(1,86,83,F(10)),(2,172,168,F(1,4))]:
         k0,k1 = 2*n*pi0,2*n*pi1
-        check(k0*k0 > lam/H**2, "positive real and cone collar potential")
+        check(1-(pi1*H/32)**2/6 > F(400,401), "sine bound at the collar section")
+        check(k0*k0 > lam*F(401,100)**2, "positive real and cone collar potential")
         m0,m1 = int(k0*length),int(k1*length)+1
         check(1-e0**(-2*m0)-lam/(H*k0)>F(1,7), "collar denominator")
         check(F(1,10**lo)<2*k0*e1**(-m1)<14*k1*e0**(-m0)<F(1,10**hi),
@@ -390,6 +391,46 @@ def interval_transfer():
         hi=(real[0]+real[2])*10**6//UNIT+1
         print(f"PASS  n={n} scaled real and rotated transfer overlap, real in ({lo},{hi})/10^6")
 
+
+def additional_tests():
+    # Polynomial coefficient of the port elimination before division.
+    a,b,c,d,r,z,p,A,B=s.symbols('a b c d r z p A B')
+    lhs=(r-z*a)*B-(z*r*d-z**2*(a*d-b*c))*A
+    zero(lhs-(r-z*a)*(B-z*(c*p+d*A))-z*c*(r*p-z*(a*p+b*A)),
+         "port identity without division")
+    # Highest angular frequency in the degree-j term (Laurent variable X).
+    X=s.symbols("X")
+    sn,cs=(X-1/X)/(2*s.I),(X+1/X)/2
+    for j in range(1,13):
+        source=sn**j if j%2 else cs*sn**(j-1)
+        for term,sgn in [(source,-1),(cs**j,1)]:
+            poly=s.expand(X**j*term)
+            high=poly.coeff(X,2*j)
+            check(high!=0 and poly.coeff(X,0)==sgn*high,"wedge harmonic")
+    # Coefficients in the smoothed counting comparison.
+    t,h,L=s.symbols("t h L",positive=True)
+    density=s.diff(-h*t*s.log(t)+h*(1-s.log(2))*t-t*L,t)
+    zero(density+h*s.log(t)+h*s.log(2)+L,"count derivative")
+    zero((h+2)*s.log(2)-(h*s.log(2)+L)-s.log(4)+L,"coefficient difference")
+    check(s.Rational(3,2)**4>4,"horoball product")
+    # Permutation monodromy in the elementary abelian cover.
+    G=set(range(8))
+    H={0,3,5,6}
+    C={0,7}
+    def orbits(K):
+        return {frozenset(x^k for k in K) for x in G}
+    def ramification(K):
+        sheets=orbits(K)
+        def moves(A,e):
+            return frozenset(x^e for x in A)!=A
+        counts=[sum(moves(A,e) for A in sheets)//2 for e in [1,2,4,7]]
+        return 2*len(sheets)-sum(counts),len(sheets)-counts[-1]
+    check(H&C=={0} and {x^y for x in H for y in C}==G,"split cover")
+    check([ramification(K) for K in [{0},H,C]]==[(0,4),(0,1),(2,4)],
+          "Euler characteristics and cusp counts")
+    print("PASS  port polynomial, 12 angular frequencies, counting coefficients and cover")
+
+
 if __name__=="__main__":
     branch_tests()
     graph_tests()
@@ -398,5 +439,6 @@ if __name__=="__main__":
     cone_tests()
     elimination_tests()
     interval_transfer()
+    additional_tests()
     print("These finite checks do not certify a metric, a spectral gap or generic absence.")
 

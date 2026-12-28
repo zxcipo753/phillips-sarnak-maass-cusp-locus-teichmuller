@@ -1,8 +1,9 @@
 # Meagreness and Local Nullity of the Scalar Maass Cuspidal Locus in Marked Hyperbolic Teichmüller Space
 
-[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
+Qian Peng and Peiwei Wu  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-Preprint · December 28, 2026 · [Manuscript](main.pdf) · [TeX source](main.tex) · [Repository](https://github.com/zxcipo753/phillips-sarnak-maass-cusp-locus-teichmuller)
+Preprint · December 27, 2026 · [Manuscript](main.pdf) · [TeX source](main.tex)  
+[Published baseline](https://doi.org/10.5281/zenodo.25696287) · [Repository](https://github.com/zxcipo753/phillips-sarnak-maass-cusp-locus-teichmuller)
 
 ## Result
 
@@ -12,7 +13,9 @@ $$
 h \ge 1, \qquad 2g-2+h>0, \qquad 3g-3+h>0, \qquad (g,h) \ne (1,1).
 $$
 
-This gives generic absence in the indicated Phillips–Sarnak setting. The once-punctured torus, variable characters and arbitrary cone metrics lie outside the theorem.
+The exceptional locus is contained in countably many real analytic hypersurface patches. Its Hausdorff dimension lies between $3g-3+h$ and $6g-7+2h$ and equals one for the four-punctured sphere.
+
+Theorem D treats fixed characters obtained by intersection with an integral class and gives simultaneous generic absence on all finite abelian covers unramified after filling the punctures. On the once-punctured torus, Theorem E treats the trivial character and the three other sign characters. Generically all cusp forms there are odd, and the discrete counting function up to energy $T^2$ is asymptotic to $T^2/4$.
 
 ## Reading the proof
 
@@ -21,6 +24,7 @@ This gives generic absence in the indicated Phillips–Sarnak setting. The once-
 - Sections 9–11 follow a persistent eigenvalue through crossings and explain how reflection can conceal the twist dependence.
 - Sections 12–15 extract one direction of transmission, detect it on a doubled triangle and treat four and five punctures in turn.
 - Section 16 gives bounds on the radial factors and describes two independent interval computations.
+- Section 17 examines a proposed scattering criterion for infinite discrete spectrum, then proves the character and torus results.
 
 ## Reproducing the finite checks
 
@@ -31,13 +35,13 @@ shasum -a 256 -c SHA256SUMS.txt
 python3 verify.py
 ```
 
-The manifest covers the other six files. A successful verifier run prints eleven lines beginning with `PASS`, followed by a statement of scope, and exits with status zero. The examples include 100 rational spectral clusters, 100 polynomial common-root systems, ten angular harmonics and four corner projections. For modes 1 and 2 the interval computations compare direct propagation with complex continuation in equation (37).
+The manifest covers the other seven files. A successful verifier run prints twelve lines beginning with `PASS`, followed by a statement of scope, and exits with status zero. The examples include 100 rational spectral clusters, 100 polynomial common-root systems, ten angular harmonics, four corner projections and a check of the finite cover. For modes 1 and 2 the interval computations compare direct propagation with complex continuation in equation (37).
 
 The script checks finite identities and enclosures at the parameters stated in the paper. It does not establish analytic continuation, spectral existence, the nonvanishing of surface traces, or the global theorem.
 
 ## Rebuilding the manuscript
 
-The bibliography is contained in `main.tex`. To preserve the supplied PDF and its checksum, build in a separate directory with Tectonic. The staged build used Tectonic 0.17.0.
+The bibliography is contained in `main.tex`. To preserve the supplied PDF and its checksum, build in a separate directory with Tectonic. The supplied PDF was built with Tectonic 0.17.0. The same single source also compiles with pdfLaTeX (TeX Live 2026).
 
 ```sh
 mkdir -p build
@@ -46,6 +50,8 @@ tectonic --outdir build main.tex
 
 [CITATION.cff](CITATION.cff) gives the preferred preprint citation. The [Zenodo metadata](.zenodo.json) describe the same work.
 
-## Lean 4 companion archive (partial formalization)
+## Lean 4 companion
 
-Version `1.0.1` adds the Stage-1 Lean 4 companion archive `phillips-sarnak-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (17 audited root declarations covering the core algebraic/structural reductions; see `SCOPE.md` inside the archive). The full analytic spectral and Teichmüller-space proof remains outside the Lean kernel.
+The [Stage 1 archive](phillips-sarnak-lean4.tar.gz) contains 17 proved statements, their hypotheses in `logs/statements.log`, a correspondence with the text in `SCOPE.md`, and records of a build, module replay, Lean kernel replay and independent Nanoda check of the export. The formal statements concern finite algebra, combinatorial reductions and polynomial models. They do not establish the main theorem, the complete statements of Theorems A–E or the analytic passage to the cone.
+
+The proof sources, pinned dependencies, compressed export and verification logs are unchanged from the published companion. The manuscript digest and scope notes identify the text supplied here. No new kernel replay is claimed.

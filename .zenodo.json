@@ -2,8 +2,8 @@
   "title": "Meagreness and Local Nullity of the Scalar Maass Cuspidal Locus in Marked Hyperbolic Teichmüller Space",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.1",
-  "publication_date": "2026-12-28",
+  "version": "1.1.0",
+  "publication_date": "2026-12-27",
   "language": "eng",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For marked, connected, complete finite-area hyperbolic surfaces of genus g with h cusps, the locus carrying a scalar Maass cusp form is meagre and locally Lebesgue null whenever h ≥ 1, 2g − 2 + h &gt; 0, 3g − 3 + h &gt; 0 and (g, h) ≠ (1, 1). The character is trivial and the surfaces have no cone points.</p><p>Pinching a handle or separating three cusps reduces the Phillips–Sarnak problem to the four- and five-punctured spheres. A common-root condition follows an entire spectral cluster through crossings. A twist harmonic separates the two directions of transmission through a shrinking collar. Continuation to a family of doubled triangles detects a nonzero Fourier coefficient and excludes persistence on both spheres without a simplicity hypothesis or a nonvanishing assumption on Rankin–Selberg L-values.</p><p>Version 1.0.1 adds a partial Stage-1 Lean 4 companion archive (<code>phillips-sarnak-lean4-v101.tar.gz</code>, 17 audited root declarations checked across four independent kernel gates without custom axioms, covering the core algebraic and structural reductions; the full analytic Teichmüller-space and spectral transfer remains outside the Lean kernel).</p>",
+  "description": "<p>For marked, connected, complete finite-area hyperbolic surfaces of genus g with h cusps, the locus carrying a scalar Maass cusp form is meagre and locally Lebesgue null whenever h ≥ 1, 2g − 2 + h &gt; 0, 3g − 3 + h &gt; 0 and (g, h) ≠ (1, 1). The character is trivial and the surfaces have no cone points.</p><p>Pinching a handle or separating three cusps reduces the Phillips–Sarnak problem to the four- and five-punctured spheres. A common-root condition follows an entire spectral cluster through crossings. A twist harmonic separates the two directions of transmission through a shrinking collar. Continuation to a family of doubled triangles detects a nonzero Fourier coefficient and excludes persistence on both spheres without a simplicity hypothesis or a nonvanishing assumption on Rankin–Selberg L-values.</p><p>The exceptional locus lies in countably many real analytic hypersurface patches and has Hausdorff dimension one on the four-punctured sphere. A fixed holonomy across a handle gives simultaneous generic absence on all finite abelian covers unramified over the filled surface. On the once-punctured torus, the trivial and three other sign characters have generically only odd cusp forms, and the discrete counting function through energy T² is asymptotic to T²/4. The paper also gives an open family of four-punctured spheres testing a proposed scattering criterion for infinite discrete spectrum.</p>",
   "keywords": [
     "Maass cusp forms",
     "Phillips–Sarnak conjecture",
