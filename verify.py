@@ -387,9 +387,84 @@ def interval_transfer():
         diff=badd(real,bscale(rot,-1))
         check(abs(diff[0])+abs(diff[1])<=diff[2],"independent transfer mismatch")
         check(norm_up(diff)*10**8<real[0]-real[2],"relative comparison")
+        lower = {1:552252219, 2:19110441278}[n]
+        check(lower*UNIT < (real[0]-real[2])*10**6 and
+              (real[0]+real[2])*10**6 < (lower+1)*UNIT,
+              "real transfer strictly inside the printed interval")
         lo=(real[0]-real[2])*10**6//UNIT
         hi=(real[0]+real[2])*10**6//UNIT+1
         print(f"PASS  n={n} scaled real and rotated transfer overlap, real in ({lo},{hi})/10^6")
+
+
+def small_branch_tests():
+    # Differential of (eigenvalue, inserted coordinates), at exact rational
+    # examples. Fix the squared norm at the value of the unscaled vector.
+    count = 0
+    for g in range(2, 6):
+        k = 2*g-2
+        edges = [(i, (i+1) % k) for i in range(k)]
+        edges += [(i, i+1) for i in range(0, k, 2)]
+        edges = [(i,j) if i % 2 == 0 else (j,i) for i,j in edges]
+        for h in range(1, len(edges)+1):
+            n = k+h
+            v = s.zeros(n,1)
+            segments = []
+            for e,(i,j) in enumerate(edges):
+                f = 1 if e < k-1 else s.Rational(1, 31+e)
+                v[i] += f
+                v[j] -= f
+                if e < h:
+                    segments.extend([(i,k+e,f),(k+e,j,f)])
+                else:
+                    segments.append((i,j,f))
+            L = s.zeros(n)
+            C = s.zeros(n,len(segments))
+            for t,(i,j,f) in enumerate(segments):
+                check(v[i] > v[j], "nonzero edge drop")
+                w = f/(v[i]-v[j])
+                L[i,i] += w
+                L[j,j] += w
+                L[i,j] -= w
+                L[j,i] -= w
+                C[i,t] = v[i]-v[j]
+                C[j,t] = -C[i,t]
+            check(L*v == v and not any(v[k:]), "inserted zeros")
+            # (L-I) dv - v dnu = -dL v, v^T dv = 0.
+            K = (L-s.eye(n)).row_join(-v).col_join(v.T.row_join(s.zeros(1)))
+            check(K.det(method="domain-ge") != 0, "simple graph eigenvalue")
+            J = K.inv(method="DM") * (-C).col_join(s.zeros(1,C.cols))
+            check(J[k:,:].rank() == h+1, "independent means and eigenvalue")
+            count += 1
+    check(count == 30, "graph test count")
+    print("PASS  30 rational simple graph branches and their full output ranks")
+
+
+def scattering_tests():
+    from itertools import permutations
+    A,B,x = s.symbols("A B x")
+    P = s.Matrix([[1,1],[0,1]])
+    Q = s.Matrix([[1,0],[-A**2,1]])
+    R = s.Matrix([[1-B**2*x,B**2*x**2],[-B**2,1+B**2*x]])
+    base = 2-A**2-B**2-(A*B*x)**2
+    zero((P*Q*R).trace()-base-A**2*B**2*x, "positive triple term")
+    zero((P*R*Q).trace()-base+A**2*B**2*x, "negative triple term")
+    for h in range(1,9):
+        # Charge one extra power of 2 per odd cycle, as in Section 17.
+        best = 2*h
+        for perm in permutations(range(h)):
+            remaining = set(range(h))
+            odd = 0
+            while remaining:
+                i = next(iter(remaining))
+                length = 0
+                while i in remaining:
+                    remaining.remove(i)
+                    i = perm[i]
+                    length += 1
+                odd += length % 2
+            best = min(best,h+odd)
+        check(best == 2*((h+1)//2), "least parity cost")
+    print("PASS  two parabolic triple traces and permutation costs through 8 cusps")
 
 
 def additional_tests():
@@ -440,5 +515,7 @@ if __name__=="__main__":
     elimination_tests()
     interval_transfer()
     additional_tests()
+    small_branch_tests()
+    scattering_tests()
     print("These finite checks do not certify a metric, a spectral gap or generic absence.")
 
